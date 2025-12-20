@@ -133,7 +133,7 @@ nav ul li a.active {
 }
 
 /* ======================================= */
-/* 3. HERO SECTION                         */
+/* 3. HERO SECTION - UPDATED               */
 /* ======================================= */
 .hero-video-wrapper {
     position: relative;
@@ -143,15 +143,33 @@ nav ul li a.active {
     display: flex;
     justify-content: center;
     align-items: center;
+    background: black;
+    /* Tambahkan ini: */
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
-#heroVideo,
+#heroVideo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;  /* Tambahkan ini */
+    min-height: 100%; /* Tambahkan ini */
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
 #videoPlaceholder {
     position: absolute;
     top: 50%;
     left: 50%;
-    min-width: 100%;
-    min-height: 100%;
+    width: 100%; /* Ubah dari min-width ke width */
+    height: 100%; /* Ubah dari min-height ke height */
+    object-fit: cover; /* KUNCI UTAMA: Agar video memenuhi layar seperti wallpaper */
     transform: translate(-50%, -50%);
     z-index: 1;
 }
@@ -167,7 +185,7 @@ nav ul li a.active {
     left: 0;
     height: 100%;
     width: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.4); /* Memberi efek gelap agar teks terbaca */
     z-index: 2;
 }
 
@@ -177,6 +195,15 @@ nav ul li a.active {
     text-align: center;
     color: white;
     padding: 0 20px;
+    /* Memberi jarak atas agar konten teks turun dan tidak mepet header */
+    margin-top: 80px; 
+}
+
+/* Tambahan agar Judul di dalam Hero terlihat lebih manis */
+.hero-content-centered h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
 }
 
 /* JUDUL HERO - Menggunakan Times New Roman */
@@ -669,7 +696,7 @@ footer {
     color: white;
     padding: 40px 0 10px;
     font-size: 0.9em;
-    margin-top: 80px;
+    margin-top: 0px;
 }
 
 .footer-content {
@@ -940,4 +967,53 @@ footer {
     .section-title h2 {
         font-size: 1.8rem;
     }
+}
+
+/* ======================================= */
+/* ELEMEN DEKORATIF PEMBATAS               */
+/* ======================================= */
+.batik-divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #8B4513, transparent);
+    margin: 30px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.batik-divider {
+    width: 100%;
+    /* Gunakan height yang pas dengan gap putihmu, misal 60px atau 80px */
+    height: 80px; 
+    margin: 0; /* WAJIB 0 agar tidak menambah gap putih baru */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f4f9; /* Samakan dengan warna background halaman */
+}
+
+/* Membuat 3 Garis Horizontal */
+.batik-divider {
+    display: block !important; /* Memaksa elemen muncul */
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #8B4513, transparent) !important;
+    margin: 50px 0 !important; /* Beri jarak lebih besar agar terlihat */
+    position: relative;
+    z-index: 10; /* Naikkan layer agar tidak tertutup */
+}
+
+.batik-divider::after {
+    content: "◈◈◈"; 
+    position: absolute;
+    top: 50%; /* Ubah ke 50% agar lebih akurat di tengah */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Menengahkan secara sempurna */
+    background: #f4f4f9; 
+    padding: 0 15px;
+    color: #8B4513;
+    font-size: 1.5rem;
+    z-index: 11;
+}n-top: 0;
 }
