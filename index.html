@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pustaka Batik - Warisan Budaya Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* CSS untuk video hero */
+        .hero-video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: black;
+        }
+
+        #heroVideo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: contain;
+            z-index: 1;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        .hero-content-centered {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        .hero-content-centered h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content-centered p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* CSS untuk slideshow */
+        .slideshow-container {
+            padding: 80px 0;
+            background: #FFFFFF;
+            color: #4F2D00;
+            text-align: center;
+        }
+        
+        .circle-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 30px;
+        }
+        
+        #circleNumber {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            font-weight: bold;
+            line-height: 1;
+            font-family: 'Georgia', serif;
+            color: #8B4513;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        #circleTitle {
+            margin-bottom: 10px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            color: #8B4513;
+        }
+        
+        #circleDesc {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            color: #4F2D00;
+        }
+        
+        /* Sistem halaman */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            min-height: 100vh;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        #home-page {
+            padding-top: 0;
+        }
+        
+        #about-page,
+        #types-page,
+        #process-page,
+        #gallery-page,
+        #contact-page {
+            padding-top: 100px;
+        }
+    </style>
+</head>
+<body> 
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="media/Emas dan Putih Mewah Mahal Toko Baju Kain Batik Logo.png" 
+                         alt="Logo Pustaka Batik" 
+                         class="logo-image">
+                    <h1>Pustaka Batik</h1>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home" class="nav-link active" data-page="home">Beranda</a></li>
+                        <li><a href="#about" class="nav-link" data-page="about">Tentang Batik</a></li>
+                        <li><a href="#types" class="nav-link" data-page="types">Jenis Batik</a></li>
+                        <li><a href="#process" class="nav-link" data-page="process">Proses Pembuatan</a></li>
+                        <li><a href="#gallery" class="nav-link" data-page="gallery">Galeri</a></li>
+                        <li><a href="#contact" class="nav-link" data-page="contact">Kontak</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HALAMAN BERANDA -->
+    <section id="home-page" class="page active">
+        <div class="hero-video-wrapper">
+            <video autoplay muted loop playsinline id="heroVideo">
+                <source src="media/Untitled video - Made with Clipchamp (7).mp4" type="video/mp4">
+                Browser Anda tidak mendukung tag video.
+            </video>
+
+            <div class="video-overlay"></div>
+
+            <div class="hero-content-centered">
+                <h2>Warisan Budaya Indonesia yang Mendunia</h2>
+                <p>
+                    Jelajahi keindahan dan makna filosofis di balik setiap motif batik
+                    yang menjadi identitas bangsa Indonesia.
+                </p>
+            </div>
+        </div>
+
+        <!-- FITUR UTAMA -->
+        <div class="features-section" style="padding: 80px 0; background-color: #f9f5f0;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Kenali Batik Lebih Dekat</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Ragam Motif</h3>
+                        <p>Jelajahi ratusan motif batik dari seluruh Indonesia dengan makna filosofis mendalam</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>Sejarah Panjang</h3>
+                        <p>Pelajari perjalanan batik dari masa kerajaan hingga diakui oleh UNESCO</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hands"></i>
+                        </div>
+                        <h3>Proses Tradisional</h3>
+                        <p>Pahami tahapan pembuatan batik tulis yang membutuhkan ketelitian tinggi</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Batik Nusantara</h3>
+                        <p>Kenali ciri khas batik dari berbagai daerah di Indonesia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDESHOW BATIK DALAM ANGKA -->
+        <div class="slideshow-container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: #8B4513;">Batik dalam Angka</h2>
+            <p style="margin-bottom: 40px; color: #4F2D00;">Fakta menarik tentang batik Indonesia</p>
+            
+            <div class="circle-container">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; border: 5px solid #D2691E; background: rgba(139, 69, 19, 0.1);"></div>
+                
+                <div id="circleNumber">
+                    300+
+                </div>
+            </div>
+            
+            <h3 id="circleTitle">Motif Batik</h3>
+            
+            <p id="circleDesc">
+                Ragam motif dari seluruh Indonesia
+            </p>
+            
+            <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 30px;">
+                <button onclick="window.prevSlide()" class="nav-btn" style="background: #8B4513; color: white; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 20px; cursor: pointer; transition: all 0.3s;">◀</button>
+                
+                <div id="dotContainer" style="display: flex; align-items: center; gap: 15px;">
+                    <button onclick="window.goToSlide(0)" class="dot-btn" style="width: 15px; height: 15px; border-radius: 50%; border: none; background: #8B4513; cursor: pointer; transition: all 0.3s;"></button>
+                    <button onclick="window.goToSlide(1)" class="dot-btn" style="width: 15px; height: 15px; border-radius: 50%; border: none; background: #D2691E; opacity: 0.5; cursor: pointer; transition: all 0.3s;"></button>
+                    <button onclick="window.goToSlide(2)" class="dot-btn" style="width: 15px; height: 15px; border-radius: 50%; border: none; background: #D2691E; opacity: 0.5; cursor: pointer; transition: all 0.3s;"></button>
+                    <button onclick="window.goToSlide(3)" class="dot-btn" style="width: 15px; height: 15px; border-radius: 50%; border: none; background: #D2691E; opacity: 0.5; cursor: pointer; transition: all 0.3s;"></button>
+                </div>
+                
+                <button onclick="window.nextSlide()" class="nav-btn" style="background: #8B4513; color: white; border: none; width: 50px; height: 50px; border-radius: 50%; font-size: 20px; cursor: pointer; transition: all 0.3s;">▶</button>
+            </div>
+            
+            <div style="font-size: 0.9rem; opacity: 0.8; color: #4F2D00;">
+                <span id="counter">1</span>/4
+            </div>
+        </div>
+
+        <!-- FINAL CTA -->
+        <div class="final-cta" style="padding: 120px 0; background: #8B4513; color: #FFFFFF; text-align: center; position: relative;">
+            <div class="container" style="position: relative; z-index: 2;">
+                <div class="cta-icon" style="font-size: 4rem; color: #FFFFFF; margin-bottom: 30px;">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                
+                <h1 style="font-size: 3.5rem; margin-bottom: 20px; font-family: 'Times New Roman', Times, serif; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); color: #FFFFFF;">
+                    Siap Mengenal Batik Lebih Dalam?
+                </h1>
+                
+                <p style="font-size: 1.3rem; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.6; opacity: 0.9;">
+                    Mulai petualangan Anda dalam dunia batik yang penuh warna, sejarah, dan makna filosofis. 
+                    Jelajahi kekayaan budaya Indonesia yang telah diakui dunia.
+                </p>
+                
+                <div class="cta-buttons" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; margin-top: 50px;">
+                    
+                    <a href="#types" class="cta-btn-primary nav-link" data-page="types" 
+                        style="background: #FFFFFF; color: #8B4513; padding: 18px 45px; font-size: 1.2rem; font-weight: bold; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: all 0.3s ease; border: 2px solid transparent;">
+                        <i class="fas fa-search"></i>
+                        Jelajahi Jenis Batik
+                    </a>
+                    
+                    <a href="#gallery" class="cta-btn-secondary nav-link" data-page="gallery" 
+                        style="background: #D2691E; color: #FFFFFF; padding: 18px 45px; font-size: 1.2rem; font-weight: bold; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border: 2px solid #D2691E; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <i class="fas fa-images"></i>
+                        Lihat Galeri Lengkap
+                    </a>
+                    
+                    <a href="#about" class="cta-btn-tertiary nav-link" data-page="about" 
+                        style="background: transparent; color: #FFFFFF; padding: 15px 30px; font-size: 1.1rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255, 255, 255, 0.5); transition: all 0.3s ease;">
+                        <i class="fas fa-book"></i>
+                        Pelajari Sejarah
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section> <!-- TUTUP SECTION HOME PAGE -->
+
+    <!-- Halaman Tentang Batik -->
+    <section id="about-page" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Batik</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Apa itu Batik?</h3>
+                    <p>Batik merupakan salah satu warisan budaya paling berharga dari Indonesia. Keindahannya tidak hanya terletak pada motifnya, tetapi juga pada nilai sejarah, filosofi, dan proses pembuatannya. Pada tahun 2009, UNESCO secara resmi menetapkan batik sebagai Warisan Kemanusiaan untuk Budaya Lisan dan Nonbendawi, sebuah pengakuan yang menegaskan bahwa batik adalah identitas yang melekat kuat pada bangsa Indonesia.</p>
+                    <p>Istilah batik berasal dari dua kata dalam bahasa Jawa, yaitu "amba" yang berarti menulis, dan "titik" yang berarti titik. Nama ini menggambarkan teknik dasar pembuatannya: menggoreskan titik-titik dan garis menggunakan cairan lilin untuk membentuk pola yang penuh makna.</p>
+                    <p>Dalam prosesnya, batik dibuat menggunakan malam (lilin) sebagai perintang warna. Lilin tersebut diaplikasikan pada kain dengan alat khas yang disebut canting, memungkinkan pengrajin menciptakan motif yang presisi dan penuh detail. Pembuatan batik memerlukan ketelitian, kesabaran, dan keahlian tinggi, sehingga setiap lembar batik menjadi karya seni yang memiliki jiwa dan cerita tersendiri.</p>
+                </div>
+                <div class="about-image">
+                    <img src="media/Batik-indonesia-1024x682.jpeg" 
+                         alt="Ilustrasi Canting dan Kain Batik" 
+                         class="img-about">
+                </div>
+            </div>
+
+            <div class="about-content" style="flex-direction: row-reverse;"> 
+                <div class="about-text">
+                    <h3>Sejarah Singkat</h3>
+                    <p>Kesenian batik telah dikenal sejak masa Kerajaan Majapahit, dan berkembang pesat di Pulau Jawa, terutama pada era Kesultanan Mataram. Pada masa tersebut, batik merupakan karya eksklusif yang dikerjakan di lingkungan keraton dan hanya dikenakan oleh para bangsawan serta abdi dalem.</p>
+                    <p>Pada awal perkembangannya, batik dibuat dengan pilihan motif dan warna yang terbatas, seperti coklat soga, biru tua indigo, dan putih. Seiring waktu, muncul teknik Batik Cap sebagai metode produksi yang lebih cepat untuk memenuhi kebutuhan pasar. Namun, nilai artistik dan filosofi mendalam dari Batik Tulis tetap menjadi yang paling dihargai.</p>
+                    <p>Penyebaran batik dari keraton ke masyarakat luas memicu lahirnya variasi motif baru. Interaksi budaya di daerah pesisir kemudian melahirkan gaya batik pesisir yang lebih dinamis, cerah, dan berwarna, menjadikan batik semakin kaya dan beragam hingga dikenal seperti sekarang.</p>
+                </div>
+                <div class="about-image">
+                    <img src="media/fakta-unik-batik.jpg" 
+                         alt="Ilustrasi Sejarah dan Peta Penyebaran Batik" 
+                         class="img-about">
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Keunikan & Makna Filosofis</h3>
+                    <p>Salah satu keunikan batik terletak pada teknik pewarnaan resisten menggunakan malam, sebuah metode khas yang tidak dijumpai pada kain bermotif lainnya. Teknik ini memungkinkan terciptanya pola yang halus, detail, dan memiliki karakter yang sangat berbeda di setiap daerah.</p>
+                    <p>Batik dari Yogyakarta dan Solo—sering disebut Batik Pedalaman—biasanya hadir dalam warna-warna bumi seperti coklat soga dan biru indigo. Motifnya sarat dengan nilai-nilai filosofis dan erat kaitannya dengan tradisi keraton.</p>
+                    <p>Sebaliknya, Batik Pesisir, seperti yang berasal dari Pekalongan atau Cirebon, dipengaruhi oleh kebudayaan luar seperti Tionghoa, Arab, dan Eropa. Pengaruh ini melahirkan motif-motif yang lebih bebas, cerah, dan penuh warna.</p>
+                    <p>Lebih dari sekadar keindahan visual, setiap motif batik membawa pesan moral, doa, atau simbol status sosial. Contohnya, Batik Parang Rusak melambangkan perjuangan manusia melawan hawa nafsu dan dahulu hanya boleh dikenakan oleh kalangan bangsawan.</p>
+                </div>
+                <div class="about-image">
+                    <img src="media/filosofi.jpg" 
+                         alt="Ilustrasi Ragam Motif Batik dan Makna Filosofinya" 
+                         class="img-about">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman Jenis Batik -->
+    <section id="types-page" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Jenis-Jenis Batik</h2>
+            </div>
+            <div class="batik-grid">
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/R (1).jpeg" alt="Gambar Motif Batik Pekalongan">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Pekalongan</h3>
+                        <p>Dikenal dengan motifnya yang cerah dan berwarna-warni, dipengaruhi oleh budaya Tionghoa dan Eropa. Batik Pekalongan sering disebut sebagai "Batik Pesisir".</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/R (2).jpeg" alt="Gambar Motif Batik Solo">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Solo</h3>
+                        <p>Memiliki corak tradisional dengan warna coklat soga dan biru tua. Motifnya sering terinspirasi dari alam dan memiliki makna filosofis yang dalam.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/R (3).jpeg" alt="Gambar Motif Batik Yogyakarta">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Yogyakarta</h3>
+                        <p>Batik klasik dengan warna dasar putih, biru, dan coklat. Motifnya sering kali menggambarkan simbol-simbol keraton dan kehidupan bangsawan.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/Batik kawung sawo tanjungsari from indonesia Stock Illustration.jpeg" alt="Gambar Motif Batik Tanjungbumi">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Tanjungbumi</h3>
+                        <p>Berasal dari Bangkalan. Ciri khasnya adalah motif geometris berulang yang rapat dan rumit, seperti parang, garis-garis, atau titik-titik, yang dibuat dengan teknik khusus.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/Batik designs - How to make Batik designs.jpeg" alt="Gambar Motif Batik Bali">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Bali</h3>
+                        <p>Memiliki motif yang dinamis dan cerah, sering terinspirasi oleh alam, dewa-dewi, serta cerita Hindu. Proses pembuatannya yang unik menjadikannya populer di kalangan wisatawan.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/batik madura.jpeg" alt="Gambar Motif Batik Madura">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Madura</h3>
+                        <p>Dikenal dengan warna-warna yang sangat cerah dan berani seperti merah, kuning, hijau, dan biru terang. Motifnya besar-besar, tegas, dan ekspresif, sering terinspirasi dari alam.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/Kain Batik Betawi Motif Ondel Ondel Cap Nurzaman.jpeg" alt="Gambar Motif Batik Betawi">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Betawi</h3>
+                        <p>Memiliki motif yang khas dan warna-warna cerah, terinspirasi oleh budaya dan ikon Jakarta seperti ondel-ondel, Monas, dan salak condet.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/sasirangan.jpeg" alt="Gambar Motif Batik Sasirangan">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Sasirangan</h3>
+                        <p>Dibuat dengan teknik ikat celup dan memiliki makna tradisional sebagai kain penyembuhan. Motif dan warnanya mencerminkan kearifan lokal masyarakat Banjar.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/papua.jpg" alt="Gambar Motif Batik Papua">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Papua</h3>
+                        <p>Menampilkan motif khas etnik seperti burung cenderawasih, tifa, dan ukiran suku Papua. Motif tersebut mencerminkan kekayaan alam, identitas budaya, serta kearifan lokal masyarakat Papua.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/Batik lasem.jpg" alt="Gambar Motif Batik Lasem">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Lasem</h3>
+                        <p>Dikenal dengan warna merah khas yang kuat, hasil akulturasi budaya Jawa dan Tionghoa. Motifnya mencerminkan nilai toleransi dan sejarah perdagangan di pesisir utara Jawa.</p>
+                    </div>
+                </div>
+
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/batik-tuban.jpg" alt="Gambar Motif Batik Tuban">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Tuban</h3>
+                        <p>Batik tua dengan motif sederhana dan warna alami. Maknanya erat dengan kehidupan sehari-hari, alam, dan nilai spiritual masyarakat setempat.</p>
+                    </div>
+                </div>
+                
+                <div class="batik-card">
+                    <div class="batik-img">
+                        <img src="media/mega-mendung.jpg" alt="Gambar Motif Batik Cirebon">
+                    </div>
+                    <div class="batik-info">
+                        <h3>Batik Cirebon</h3>
+                        <p>Dikenal dengan motif Megamendung yang berupa gambar awan bergaya unik. Juga memiliki pengaruh kuat dari budaya Tionghoa dan Islam.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman Proses Pembuatan -->
+    <section id="process-page" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Proses Pembuatan Batik</h2>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Nyungging</h3>
+                    <p>Membuat pola atau motif batik di atas kertas</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>Njaplak</h3>
+                    <p>Memindahkan pola dari kertas ke kain</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Nglowong</h3>
+                    <p>Melekatkan malam dengan canting sesuai pola</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">4</div>
+                    <h3>Ngiseni</h3>
+                    <p>Memberi isian atau variasi pada motif</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-icon">5</div>
+                    <h3>Nyolet</h3>
+                    <p>Mewarnai bagian-bagian tertentu dengan kuas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman Galeri -->
+    <section id="gallery-page" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri Batik</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="media/OIP.jpeg" alt="Motif Batik Parang">
+                    <p>Motif Parang</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/OIP (1).jpeg" alt="Motif Batik Kawung">
+                    <p>Motif Kawung</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/truntum.jpg" alt="Motif Batik Truntum">
+                    <p>Motif Truntum</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/BatikSekar.jpg" alt="Motif Batik Sekar Jagad">
+                    <p>Motif Sekar Jagad</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/R.jpeg" alt="Motif Batik Sidomukti">
+                    <p>Motif Sidomukti</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/mega-mendung.jpg" alt="Motif Batik Mega mendung">
+                    <p>Motif Megamendung</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/lereng.jpg" alt="Motif Batik lereng">
+                    <p>Motif Lereng</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/Batik-Sido-Asih.jpg" alt="Motif Batik Sido Asih">
+                    <p>Motif Sido Asih</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/Wahyu Tumurun.jpg" alt="Motif Batik Temurun">
+                    <p>Motif Temurun</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/batik garuda.jpeg" alt="Motif Batik Garuda">
+                    <p>Motif Garuda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman Kontak -->
+    <section id="contact-page" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kontak Kami</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Hubungi Kami</h3>
+                    <p>Jika Anda memiliki pertanyaan, masukan, atau ingin berkolaborasi dengan kami, jangan ragu untuk menghubungi kami melalui formulir di samping atau informasi kontak di bawah ini.</p>
+                    
+                    <div class="contact-details">
+                    <ul>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>Email: <a href="mailto:syerikhaananda@gmail.com?subject=Informasi%20Batik">syerikhaananda@gmail.com</a></span>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp: <a href="https://wa.me/6289518122859?text=Halo%20saya%20tertarik%20dengan%20informasi%20batik%20di%20website%20ini." target="_blank" rel="noopener noreferrer">KLIK DISINI</a></span>
+                        </li>
+                        <li>
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram: <a href="https://www.instagram.com/mweovy" target="_blank" rel="noopener noreferrer">@mweovy</a></span>
+                        </li>
+                        <li>
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube: <a href="https://www.youtube.com/channel/UCid7xDt28wHd9QzqQTK9J1Q" target="_blank" rel="noopener noreferrer">Channel Saya</a></span>
+                        </li>
+                    </ul>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subjek</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Pustaka Batik</h3>
+                    <p>Website informasi tentang batik Indonesia, warisan budaya yang telah diakui UNESCO.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Menu Cepat</h3>
+                    <ul>
+                        <li><a href="#home" class="nav-link" data-page="home">Beranda</a></li>
+                        <li><a href="#about" class="nav-link" data-page="about">Tentang Batik</a></li>
+                        <li><a href="#types" class="nav-link" data-page="types">Jenis Batik</a></li>
+                        <li><a href="#process" class="nav-link" data-page="process">Proses Pembuatan</a></li>
+                        <li><a href="#gallery" class="nav-link" data-page="gallery">Galeri</a></li>
+                        <li><a href="#contact" class="nav-link" data-page="contact">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li>Email: <a href="mailto:syerikhaananda@gmail.com?subject=Hubungi%20dari%20Website&body=Halo%2C%20saya%20tertarik%20dengan%20layanan%20Anda">syerikhaananda@gmail.com</a></li>
+                        <li>WhatsApp: <a href="https://wa.me/6289518122859?text=Halo%2C%20saya%20tertarik%20dengan%20layanan%20Anda" target="_blank" rel="noopener noreferrer">Klik Disini</a></li>
+                        <li>Instagram: <a href="https://www.instagram.com/mweovy?igsh=MW80ZDBwNmcybjRzNQ==" target="_blank" rel="noopener noreferrer">@mweovy</a></li>
+                        <li>YouTube: <a href="https://www.youtube.com/channel/UCid7xDt28wHd9QzqQTK9J1Q" target="_blank" rel="noopener noreferrer">Channel YouTube Saya</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 Pustaka Batik. Semua Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT UTAMA -->
+    <script>
+        // ============================================
+        // 1. SCRIPT UNTUK SLIDESHOW
+        // ============================================
+        let currentSlideIndex = 0;
+        const slides = [
+            {num: "300+", title: "Motif Batik", desc: "Lebih dari 300 ragam motif batik Indonesia"},
+            {num: "34", title: "Provinsi", desc: "Semua 34 provinsi memiliki batik khas daerah masing-masing"},
+            {num: "2009", title: "Pengakuan UNESCO", desc: "Tahun batik diakui sebagai Warisan Budaya Dunia"},
+            {num: "500+", title: "Tahun Sejarah", desc: "Perjalanan panjang batik Indonesia lebih dari 5 abad"}
+        ];
+
+        const numberEl = document.getElementById('circleNumber');
+        const titleEl = document.getElementById('circleTitle');
+        const descEl = document.getElementById('circleDesc');
+        const counterEl = document.getElementById('counter');
+
+        function fadeOut(element) {
+            element.style.opacity = '0';
+            element.style.transform = element.id === 'circleNumber' ? 'translate(-50%, -50%) scale(0.9)' : 'translateY(10px)';
+        }
+
+        function fadeIn(element) {
+            setTimeout(() => {
+                element.style.opacity = '1';
+                element.style.transform = element.id === 'circleNumber' ? 'translate(-50%, -50%) scale(1)' : 'translateY(0)';
+            }, 300);
+        }
+
+        function animateNumber() {
+            numberEl.classList.add('pulse');
+            setTimeout(() => {
+                numberEl.classList.remove('pulse');
+            }, 500);
+        }
+
+        function updateSlide() {
+            const slide = slides[currentSlideIndex];
+            
+            fadeOut(numberEl);
+            fadeOut(titleEl);
+            fadeOut(descEl);
+            
+            setTimeout(() => {
+                numberEl.textContent = slide.num;
+                titleEl.textContent = slide.title;
+                descEl.textContent = slide.desc;
+                counterEl.textContent = currentSlideIndex + 1;
+                
+                fadeIn(numberEl);
+                fadeIn(titleEl);
+                fadeIn(descEl);
+                
+                animateNumber();
+                updateDots();
+            }, 300);
+        }
+
+        function updateDots() {
+            const dots = document.getElementById('dotContainer').querySelectorAll('button');
+            dots.forEach((dot, i) => {
+                if (i === currentSlideIndex) {
+                    dot.style.background = '#8B4513';
+                    dot.style.transform = 'scale(1.3)';
+                    dot.style.boxShadow = '0 0 10px rgba(139, 69, 19, 0.5)';
+                    dot.style.opacity = '1';
+                } else {
+                    dot.style.background = '#D2691E';
+                    dot.style.opacity = '0.5';
+                    dot.style.transform = 'scale(1)';
+                    dot.style.boxShadow = 'none';
+                }
+            });
+        }
+
+        // Buat fungsi global untuk slideshow
+        window.prevSlide = function() {
+            currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+            updateSlide();
+        };
+
+        window.nextSlide = function() {
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            updateSlide();
+        };
+
+        window.goToSlide = function(index) {
+            currentSlideIndex = index;
+            updateSlide();
+        };
+
+        // Auto-play
+        let autoPlayInterval;
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(window.nextSlide, 5000);
+        }
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            startAutoPlay();
+        }
+
+        // Inisialisasi slideshow
+        updateSlide();
+        startAutoPlay();
+
+        // ============================================
+        // 2. SCRIPT UNTUK NAVIGASI HALAMAN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Website dimuat!');
+            
+            // Elemen navigasi
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            console.log('Jumlah link navigasi:', navLinks.length);
+            console.log('Jumlah halaman:', pages.length);
+            
+            // Fungsi untuk mengganti halaman
+            function switchPage(pageId) {
+                console.log('Mengganti ke halaman:', pageId);
+                
+                // Sembunyikan semua halaman
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Tampilkan halaman yang dipilih
+                const activePage = document.getElementById(pageId + '-page');
+                if (activePage) {
+                    activePage.classList.add('active');
+                    
+                    // Scroll ke atas dengan animasi
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    console.error('Halaman tidak ditemukan:', pageId + '-page');
+                }
+                
+                // Update status aktif navigasi
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Tutup menu mobile jika terbuka
+                if (navMenu && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            }
+            
+            // Event listener untuk semua link navigasi
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const pageId = this.getAttribute('data-page');
+                    console.log('Link diklik:', this.textContent, '->', pageId);
+                    switchPage(pageId);
+                });
+            });
+            
+            // Toggle menu mobile
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navMenu.classList.toggle('active');
+                    console.log('Menu toggle diklik');
+                });
+            }
+            
+            // Tutup menu saat klik di luar
+            document.addEventListener('click', function(e) {
+                if (navMenu && navMenu.classList.contains('active') && 
+                    !e.target.closest('nav') && !e.target.closest('.menu-toggle')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+            
+            // Form kontak
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Terima kasih! Pesan Anda telah berhasil dikirim. Kami akan menghubungi Anda segera.');
+                    contactForm.reset();
+                });
+            }
+            
+            // Inisialisasi halaman pertama
+            switchPage('home');
+            
+            // Tambahkan class loaded untuk animasi
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,943 @@
+/* ======================================= */
+/* 1. RESET & UTILITY                      */
+/* ======================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif; 
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f9;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+body.loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* JUDUL BAGIAN (Level 2) - Menggunakan Times New Roman */
+.section-title h2 {
+    font-family: 'Times New Roman', Times, serif; 
+    text-align: center;
+    font-size: 2.5em;
+    color: #8B4513;
+    margin-bottom: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #D2691E;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #A0522D;
+}
+
+/* ======================================= */
+/* 2. HEADER                               */
+/* ======================================= */
+header {
+    background-color: #8B4513;
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-image {
+    height: 90px;
+    width: auto;
+    margin-right: 15px;
+    border-radius: 50%;
+}
+
+/* JUDUL LOGO (Level 1) - Menggunakan Font yang Lebih Tegas */
+.logo h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 30px; 
+    font-weight: bold;
+    color: white;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+/* Penataan Gaya Tautan Navigasi */
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px; 
+    display: block;
+    border-radius: 5px; 
+    transition: all 0.3s ease; 
+    font-weight: 500;
+}
+
+/* Efek Hover yang Lebih Jelas dan Konsisten */
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: #D2691E; 
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Menu toggle untuk mobile */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* ======================================= */
+/* 3. HERO SECTION                         */
+/* ======================================= */
+.hero-video-wrapper {
+    position: relative;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#heroVideo,
+#videoPlaceholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+#videoPlaceholder {
+    background: linear-gradient(135deg, #1a2342 0%, #2c3e50 100%);
+    z-index: -2;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+.hero-content-centered {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+/* JUDUL HERO - Menggunakan Times New Roman */
+.section-title h2 {
+    font-family: 'Times New Roman', Times, serif; 
+    text-align: center;
+    font-size: 2.5em;
+    color: #8B4513;
+    margin-bottom: 40px;
+    
+    /* TAMBAHKAN BARIS DI BAWAH INI */
+    padding-top: 90px; 
+}
+
+.hero-content-centered .btn {
+    animation: pulse 2s infinite ease-in-out; 
+}
+
+.hero-content-centered p {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ======================================= */
+/* 4. PAGE SECTIONS                        */
+/* ======================================= */
+.page {
+    display: none;
+    padding-top: 100px;
+    min-height: calc(100vh - 200px);
+    animation: fadeIn 0.8s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home Page khusus */
+#home-page {
+    padding-top: 0;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ======================================= */
+/* 5. ABOUT SECTION                        */
+/* ======================================= */
+#about-page {
+    background-color: white;
+    padding-top: 50px;
+    padding-bottom: 50px; 
+}
+
+.about-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.about-text {
+    flex: 1;
+    font-size: 1.1em;
+}
+
+.about-text h3 {
+    font-size: 1.8rem;
+    color: #1a2342;
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.about-text h3::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 80%;
+    width: 5px;
+    background-color: #D2691E;
+    border-radius: 3px;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.img-about {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 3px solid #8B4513;
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    filter: brightness(1.05) contrast(1.1);
+}
+
+.img-about:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 35px rgba(139, 69, 19, 0.4);
+}
+
+/* ======================================= */
+/* 6. BATIK TYPES SECTION                  */
+/* ======================================= */
+#types-page {
+    background-color: #f0ebe5;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.batik-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.batik-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.batik-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.batik-img {
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.batik-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.4s ease;
+    filter: brightness(0.9);
+}
+
+.batik-card:hover .batik-img img {
+    transform: scale(1.1);
+    filter: brightness(1);
+}
+
+.batik-img::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(139, 69, 19, 0.1) 100%);
+    transition: all 0.3s ease;
+}
+
+.batik-card:hover .batik-img::after {
+    background: linear-gradient(to bottom, transparent 0%, rgba(139, 69, 19, 0.3) 100%);
+}
+
+.batik-info {
+    padding: 15px;
+    text-align: center;
+}
+
+/* SUB-JUDUL BATIK (Level 3) - Menggunakan Times */
+.batik-info h3 {
+    font-family: Times, 'Times New Roman', serif; 
+    color: #8B4513;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.batik-info p {
+    margin-left: 5px; 
+    margin-right: 5px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ======================================= */
+/* 7. PROCESS SECTION                      */
+/* ======================================= */
+#process-page {
+    text-align: center;
+    padding-top: 40px; 
+    padding-bottom: 80px;
+    background-color: #f0ebe5;
+}
+
+.process-steps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    perspective: 1000px;
+}
+
+.step {
+    flex-basis: 180px;
+    background: white;
+    padding: 25px 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(139, 69, 19, 0.1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    opacity: 1; 
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.step.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.step:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(139, 69, 19, 0.3); 
+    background: linear-gradient(135deg, #fff, #f9f5f0); 
+}
+
+.step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(210, 105, 30, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.step:hover::before {
+    left: 100%;
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #D2691E, #8B4513);
+    color: white;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.3em;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3);
+}
+
+.step:hover .step-icon {
+    transform: scale(1.1) rotate(360deg);
+    background: linear-gradient(135deg, #8B4513, #D2691E);
+}
+
+.step h3 {
+    font-family: Times, 'Times New Roman', serif;
+    color: #8B4513;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+}
+
+.step:hover h3 {
+    color: #654321;
+}
+
+.step p {
+    font-size: 0.95em;
+    line-height: 1.5;
+    color: #666;
+}
+
+/* ======================================= */
+/* 8. GALLERY SECTION                      */
+/* ======================================= */
+#gallery-page {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    background-color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(139, 69, 19, 0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    transition: all 0.4s ease;
+    filter: brightness(0.95);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.05);
+}
+
+.gallery-item p {
+    font-family: Times, 'Times New Roman', serif;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #654321;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+    margin-bottom: 30px; 
+    padding: 15px;
+}
+
+.gallery-item:hover p {
+    color: #8B4513;
+}
+
+/* ======================================= */
+/* 9. CONTACT SECTION                      */
+/* ======================================= */
+#contact-page {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: white;
+}
+
+.contact-content {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info h3 {
+    color: #1a2342;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.contact-info p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.contact-details {
+    margin-top: 30px;
+}
+
+.contact-details li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    list-style: none;
+}
+
+.contact-details i {
+    width: 40px;
+    height: 40px;
+    background-color: #D2691E;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.1rem;
+}
+
+.contact-details a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+    color: #D2691E;
+}
+
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #1a2342;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #D2691E;
+    outline: none;
+}
+
+.form-group textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background-color: #D2691E;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background-color: #A0522D;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ======================================= */
+/* 10. FOOTER                              */
+/* ======================================= */
+footer {
+    background-color: #4b3832;
+    color: white;
+    padding: 40px 0 10px;
+    font-size: 0.9em;
+    margin-top: 80px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 20px;
+}
+
+.footer-section {
+    flex-basis: 30%;
+    margin-bottom: 20px;
+}
+
+.footer-section h3 {
+    font-family: 'Times New Roman', Times, serif; 
+    border-bottom: 2px solid #D2691E;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.footer-section p, .footer-section li {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 5px;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 10px;
+    font-size: 0.8em;
+    color: #aaa;
+}
+
+/* ======================================= */
+/* 11. ANIMATIONS                          */
+/* ======================================= */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 0 rgba(210, 105, 30, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 15px rgba(210, 105, 30, 0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+    50% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.4); }
+}
+
+@keyframes countUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes dotPulse {
+    0%, 100% { box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3); }
+    50% { box-shadow: 0 5px 25px rgba(255, 215, 0, 0.5); }
+}
+
+/* ======================================= */
+/* 12. FEATURES SECTION                    */
+/* ======================================= */
+.features-section {
+    padding: 80px 0;
+    background-color: #f9f5f0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(139, 69, 19, 0.1);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(139, 69, 19, 0.2);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    color: #8B4513;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.feature-card h3 {
+    font-family: 'Times New Roman', Times, serif;
+    color: #8B4513;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ======================================= */
+/* 13. MEDIA QUERIES                       */
+/* ======================================= */
+@media (max-width: 992px) {
+    .hero-content-centered h2 {
+        font-size: 2.8rem;
+    }
+    
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .about-image {
+        width: 100%;
+    }
+    
+    .process-steps {
+        gap: 20px;
+    }
+    
+    .step {
+        min-width: 180px;
+    }
+    
+    .contact-content {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: row;
+        text-align: center;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+    
+    nav ul {
+        position: fixed;
+        top: 120px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 120px);
+        background-color: rgba(139, 69, 19, 0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 40px;
+        transition: left 0.5s ease;
+        gap: 0;
+    }
+    
+    nav ul.active {
+        left: 0;
+    }
+    
+    nav li {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    nav a {
+        display: block;
+        padding: 15px;
+        font-size: 1.2rem;
+    }
+
+    .hero-content-centered h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content-centered p {
+        font-size: 1.1rem;
+    }
+
+    .section-title h2 {
+        font-size: 2rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-section {
+        flex-basis: 100%;
+    }
+    
+    .contact-content {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+    
+    .logo-image {
+        height: 60px;
+    }
+    
+    .hero-content-centered h2 {
+        font-size: 1.8rem;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+    }
+    
+    .batik-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .step {
+        min-width: 100%;
+    }
+    
+    .section-title h2 {
+        font-size: 1.8rem;
+    }
+}
